@@ -6,28 +6,28 @@
 - [First Run Setup](02-first-run-setup)
 
 ## 📚 Features
-- [Bookmarks Management](features/Bookmarks)
-- [Local Redirects](features/Redirects)
-- [Repository Management](features/Repositories)
-- [Jira Integration](features/Jira)
-- [GitHub Integration](features/GitHub)
-- [GitLab Integration](features/GitLab)
+- [Bookmarks Management](features/03-bookmarks)
+- [Local Redirects](features/04-redirects)
+- [Repository Management](features/05-repositories)
+- [Jira Integration](features/06-jira)
+- [GitHub Integration](features/07-github)
+- [GitLab Integration](features/08-gitlab)
 
 ## ⚙️ Configuration
-- [Configuration Guide](configuration/Configuration)
-- [Import/Export](configuration/Import-Export)
-- [Troubleshooting](configuration/Troubleshooting)
+- [Configuration Guide](configuration/13-configuration)
+- [Import/Export](configuration/14-import-export)
+- [Troubleshooting](configuration/15-troubleshooting)
 
 ## 🛠️ Development
-- [Project Organization](development/Project-Organization)
-- [Project Structure](development/Project-Structure)
-- [Component Architecture](development/Component-Architecture)
-- [Development Guide](development/Development-Guide)
+- [Project Organization](development/09-project-organization)
+- [Project Structure](development/10-project-structure)
+- [Component Architecture](development/11-component-architecture)
+- [Development Guide](development/12-development-guide)
 
 ## 📖 Reference
-- [API Reference](reference/API-Reference)
-- [Logs & Debugging](reference/Logs-Debugging)
-- [Performance Optimization](reference/Performance-Optimization)
+- [API Reference](reference/16-api-reference)
+- [Logs & Debugging](reference/17-logs-debugging)
+- [Performance Optimization](reference/18-performance-optimization)
 
 ## 🔗 External Links
 - [Main Project README](../README.md)
