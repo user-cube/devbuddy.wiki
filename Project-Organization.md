@@ -157,27 +157,6 @@ feature-name/
 - **Root Assets** (`assets/`) - Generated assets and platform-specific icons
 - **Scripts** (`scripts/`) - Build and utility scripts
 
-## 📊 Component Statistics
-
-### Refactored Components
-| Component | Original | Refactored | Reduction | Sub-components |
-|-----------|----------|------------|-----------|----------------|
-| **GitLab** | 565 lines | 145 lines | **74%** | 8 sub-components + utils |
-| **Home** | 982 lines | 375 lines | **62%** | 9 sub-components + utils |
-| **Jira** | 604 lines | 149 lines | **75%** | 8 sub-components + utils |
-| **Redirects** | 843 lines | 435 lines | **48%** | 8 sub-components + utils |
-| **Repositories** | 1070 lines | 354 lines | **67%** | 12 sub-components + utils |
-
-### File Count by Category
-- **Main Process Files**: 3 files
-- **Renderer Entry Points**: 4 files
-- **Contexts**: 2 files
-- **Component Directories**: 8 directories
-- **Services**: 7 files
-- **Configuration Files**: 5 files
-- **Scripts**: 2 files
-- **Assets**: Multiple directories
-
 ## 🔄 Development Workflow
 
 ### Adding New Features
