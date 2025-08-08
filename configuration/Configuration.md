@@ -440,4 +440,4 @@ devbuddy config restore
 
 ---
 
-**Next**: [Troubleshooting](Troubleshooting) | [Import/Export](Import-Export)
+**Next**: [Troubleshooting](configuration/Troubleshooting) | [Import/Export](configuration/Import-Export)

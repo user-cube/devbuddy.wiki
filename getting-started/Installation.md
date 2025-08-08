@@ -112,8 +112,8 @@ npm --version
 
 If you encounter issues:
 
-1. Check the [Configuration Guide](Configuration.md)
-2. Review the [Development Guide](Development-Guide.md)
+1. Check the [Configuration Guide](configuration/Configuration.md)
+2. Review the [Development Guide](development/Development-Guide.md)
 3. Check the application logs in `~/.devbuddy/logs/`
 4. Open an issue on the project repository
 
@@ -121,7 +121,7 @@ If you encounter issues:
 
 After installation:
 
-1. [First Run Setup](First-Run-Setup.md) - Configure your integrations
-2. [Configuration Guide](Configuration.md) - Learn about all settings
-3. [Local Redirects](Local-Redirects.md) - Set up custom domain redirects
-4. [Repository Management](Repository-Management.md) - Configure local repository scanning
+1. [First Run Setup](getting-started/First-Run-Setup.md) - Configure your integrations
+2. [Configuration Guide](configuration/Configuration.md) - Learn about all settings
+3. [Local Redirects](features/Redirects.md) - Set up custom domain redirects
+4. [Repository Management](features/Repositories.md) - Configure local repository scanning

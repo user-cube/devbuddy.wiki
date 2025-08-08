@@ -518,4 +518,4 @@ devbuddy logs resources
 
 ---
 
-**Next**: [Development Guide](Development-Guide) | [API Reference](API-Reference)
+**Next**: [Development Guide](development/Development-Guide) | [API Reference](reference/API-Reference)

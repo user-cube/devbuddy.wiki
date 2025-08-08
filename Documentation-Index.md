@@ -7,92 +7,92 @@ This page provides a complete, ordered index of all DevBuddy documentation organ
 ### 1. Getting Started (Essential)
 *Start here if you're new to DevBuddy*
 
-- **[01. Installation Guide](Installation.md)** - Complete installation and setup instructions
-- **[02. First Run Setup](First-Run-Setup.md)** - Initial configuration and setup process
-- **[03. Configuration Guide](Configuration.md)** - Understanding all configuration options
+- **[01. Installation Guide](getting-started/Installation.md)** - Complete installation and setup instructions
+- **[02. First Run Setup](getting-started/First-Run-Setup.md)** - Initial configuration and setup process
 
 ### 2. Features & Integrations (Core Functionality)
 *Learn about DevBuddy's main features*
 
-- **[04. Local Redirects](Local-Redirects.md)** - Custom domain redirects setup and management
-- **[05. Local Bookmarks](Local-Bookmarks.md)** - Quick access to development environments
-- **[06. Repository Management](Repository-Management.md)** - Local Git repository scanning and management
-- **[07. Jira Integration](Jira-Integration.md)** - Jira issue management with custom status filtering
-- **[08. GitHub Integration](GitHub-Integration.md)** - Pull request monitoring and management
-- **[09. GitLab Integration](GitLab-Integration.md)** - Merge request tracking and management
+- **[03. Bookmarks Management](features/Bookmarks.md)** - Quick access to development environments
+- **[04. Local Redirects](features/Redirects.md)** - Custom domain redirects setup and management
+- **[05. Repository Management](features/Repositories.md)** - Local Git repository scanning and management
+- **[06. Jira Integration](features/Jira.md)** - Jira issue management with custom status filtering
+- **[07. GitHub Integration](features/GitHub.md)** - Pull request monitoring and management
+- **[08. GitLab Integration](features/GitLab.md)** - Merge request tracking and management
 
 ### 3. Development & Architecture (Technical)
 *For developers and contributors*
 
-- **[10. Project Organization](Project-Organization.md)** - File organization and directory structure
-- **[11. Project Structure](Project-Structure.md)** - Technical architecture and design patterns
-- **[12. Component Architecture](Component-Architecture.md)** - Modular component design and patterns
-- **[13. Development Guide](Development-Guide.md)** - Contributing to DevBuddy development
-- **[14. Building for Distribution](Building.md)** - Creating distributable packages
+- **[09. Project Organization](development/Project-Organization.md)** - File organization and directory structure
+- **[10. Project Structure](development/Project-Structure.md)** - Technical architecture and design patterns
+- **[11. Component Architecture](development/Component-Architecture.md)** - Modular component design and patterns
+- **[12. Development Guide](development/Development-Guide.md)** - Contributing to DevBuddy development
 
-### 4. Configuration & Setup (Advanced)
+### 4. Configuration & Management (Advanced)
 *Advanced configuration and customization*
 
-- **[15. Configuration Reference](Configuration-Reference.md)** - Complete configuration options and settings
-- **[16. API Setup Guide](API-Setup.md)** - Setting up integrations with external services
-- **[17. Keyboard Shortcuts](Keyboard-Shortcuts.md)** - Navigation and productivity shortcuts
+- **[13. Configuration Guide](configuration/Configuration.md)** - Complete configuration options and settings
+- **[14. Import/Export](configuration/Import-Export.md)** - Backup and restore configurations
+- **[15. Troubleshooting](configuration/Troubleshooting.md)** - Common issues and solutions
 
-### 5. Troubleshooting & Support (Help)
+### 5. Reference & Advanced (Help)
 *When you need help*
 
-- **[18. Common Issues](Common-Issues.md)** - Solutions for frequently encountered problems
-- **[19. Logs & Debugging](Logs-Debugging.md)** - Understanding application logs and debugging
-- **[20. Performance Optimization](Performance-Optimization.md)** - Tips for optimal performance
+- **[16. API Reference](reference/API-Reference.md)** - Complete API documentation
+- **[17. Logs & Debugging](reference/Logs-Debugging.md)** - Understanding application logs and debugging
+- **[18. Performance Optimization](reference/Performance-Optimization.md)** - Tips for optimal performance
 
 ## 🎯 Quick Paths
 
 ### For New Users
-1. [01. Installation Guide](Installation.md)
-2. [02. First Run Setup](First-Run-Setup.md)
-3. [03. Configuration Guide](Configuration.md)
+1. [01. Installation Guide](getting-started/Installation.md)
+2. [02. First Run Setup](getting-started/First-Run-Setup.md)
+3. [13. Configuration Guide](configuration/Configuration.md)
 
 ### For Power Users
-1. [15. Configuration Reference](Configuration-Reference.md)
-2. [16. API Setup Guide](API-Setup.md)
-3. [17. Keyboard Shortcuts](Keyboard-Shortcuts.md)
+1. [13. Configuration Guide](configuration/Configuration.md)
+2. [14. Import/Export](configuration/Import-Export.md)
+3. [16. API Reference](reference/API-Reference.md)
 
 ### For Developers
-1. [10. Project Organization](Project-Organization.md)
-2. [11. Project Structure](Project-Structure.md)
-3. [12. Component Architecture](Component-Architecture.md)
+1. [09. Project Organization](development/Project-Organization.md)
+2. [10. Project Structure](development/Project-Structure.md)
+3. [11. Component Architecture](development/Component-Architecture.md)
 
 ### For Troubleshooting
-1. [18. Common Issues](Common-Issues.md)
-2. [19. Logs & Debugging](Logs-Debugging.md)
-3. [20. Performance Optimization](Performance-Optimization.md)
+1. [15. Troubleshooting](configuration/Troubleshooting.md)
+2. [17. Logs & Debugging](reference/Logs-Debugging.md)
+3. [18. Performance Optimization](reference/Performance-Optimization.md)
 
 ## 📋 Documentation Status
 
 ### ✅ Completed
 - [x] 01. Installation Guide
 - [x] 02. First Run Setup
-- [x] 11. Project Structure
-- [x] 12. Component Architecture
+- [x] 03. Bookmarks Management
+- [x] 04. Local Redirects
+- [x] 05. Repository Management
+- [x] 06. Jira Integration
+- [x] 07. GitHub Integration
+- [x] 08. GitLab Integration
+- [x] 09. Project Organization
+- [x] 10. Project Structure
+- [x] 11. Component Architecture
+- [x] 12. Development Guide
+- [x] 13. Configuration Guide
+- [x] 14. Import/Export
+- [x] 15. Troubleshooting
+- [x] 16. API Reference
+- [x] 17. Logs & Debugging
+- [x] 18. Performance Optimization
 
 ### 🚧 In Progress
-- [ ] 03. Configuration Guide
-- [ ] 04. Local Redirects
-- [ ] 05. Local Bookmarks
-- [ ] 06. Repository Management
-- [ ] 07. Jira Integration
-- [ ] 08. GitHub Integration
-- [ ] 09. GitLab Integration
+- [ ] Additional features and improvements
 
 ### 📝 Planned
-- [ ] 10. Project Organization
-- [ ] 13. Development Guide
-- [ ] 14. Building for Distribution
-- [ ] 15. Configuration Reference
-- [ ] 16. API Setup Guide
-- [ ] 17. Keyboard Shortcuts
-- [ ] 18. Common Issues
-- [ ] 19. Logs & Debugging
-- [ ] 20. Performance Optimization
+- [ ] Additional integrations
+- [ ] Advanced customization options
+- [ ] Community contributions
 
 ## 🔗 Related Resources
 

@@ -215,4 +215,4 @@ localhost/app:
 
 ---
 
-**Next**: [Repository Management](Repositories) | [Jira Integration](Jira)
+**Next**: [Repository Management](features/Repositories) | [Jira Integration](features/Jira)

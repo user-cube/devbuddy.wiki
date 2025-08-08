@@ -589,4 +589,4 @@ const ComponentWithMetrics = ({ data }) => {
 
 ---
 
-**Next**: [API Reference](API-Reference) | [Component Architecture](Component-Architecture)
+**Next**: [API Reference](reference/API-Reference) | [Component Architecture](development/Component-Architecture)

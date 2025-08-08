@@ -178,8 +178,8 @@ After completing the initial setup:
 
 If you encounter issues during setup:
 
-1. Check the [Configuration Reference](Configuration-Reference.md)
-2. Review the [API Setup Guide](API-Setup.md)
+1. Check the [Configuration Guide](configuration/Configuration.md)
+2. Review the [API Reference](reference/API-Reference.md)
 3. Check application logs in `~/.devbuddy/logs/`
 4. Open an issue on the project repository
 
@@ -191,4 +191,4 @@ Once configured, you can:
 - **Import configuration** from other installations
 - **Automatic backups** before each import operation
 
-See [Configuration Guide](Configuration.md) for detailed information.
+See [Configuration Guide](configuration/Configuration.md) for detailed information.

@@ -773,4 +773,4 @@ const getData = async () => {
 
 ---
 
-**Next**: [Component Architecture](Component-Architecture) | [Development Guide](Development-Guide)
+**Next**: [Component Architecture](development/Component-Architecture) | [Development Guide](development/Development-Guide)

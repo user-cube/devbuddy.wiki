@@ -471,4 +471,4 @@ mkdir -p ~/.devbuddy/logs
 
 ---
 
-**Next**: [Performance Optimization](Performance-Optimization) | [Development Guide](Development-Guide)
+**Next**: [Performance Optimization](reference/Performance-Optimization) | [Development Guide](development/Development-Guide)

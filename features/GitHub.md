@@ -294,4 +294,4 @@ github:
 
 ---
 
-**Next**: [GitLab Integration](GitLab) | [Configuration](Configuration)
+**Next**: [GitLab Integration](features/GitLab) | [Configuration](configuration/Configuration)

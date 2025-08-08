@@ -269,4 +269,4 @@ directories:
 
 ---
 
-**Next**: [Jira Integration](Jira) | [GitHub Integration](GitHub)
+**Next**: [Jira Integration](features/Jira) | [GitHub Integration](features/GitHub)

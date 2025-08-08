@@ -277,4 +277,4 @@ updated >= -7d ORDER BY updated DESC
 
 ---
 
-**Next**: [GitHub Integration](GitHub) | [GitLab Integration](GitLab)
+**Next**: [GitHub Integration](features/GitHub) | [GitLab Integration](features/GitLab)

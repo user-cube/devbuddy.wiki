@@ -2,7 +2,7 @@
 
 This document provides a detailed technical overview of DevBuddy's architecture, design patterns, and system organization.
 
-> **Note**: For file organization and directory structure, see [10. Project Organization](Project-Organization.md).
+> **Note**: For file organization and directory structure, see [09. Project Organization](development/Project-Organization.md).
 
 ## 🏗️ Technical Architecture
 

@@ -406,4 +406,4 @@ curl -X POST http://localhost:3000/api/import \
 
 ---
 
-**Next**: [Logs & Debugging](Logs-Debugging) | [Performance Optimization](Performance-Optimization)
+**Next**: [Logs & Debugging](reference/Logs-Debugging) | [Performance Optimization](reference/Performance-Optimization)

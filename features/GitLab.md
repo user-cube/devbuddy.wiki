@@ -309,4 +309,4 @@ gitlab:
 
 ---
 
-**Next**: [Configuration](Configuration) | [Troubleshooting](Troubleshooting)
+**Next**: [Configuration](configuration/Configuration) | [Troubleshooting](configuration/Troubleshooting)

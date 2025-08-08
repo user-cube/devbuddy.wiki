@@ -453,4 +453,4 @@ cp ~/.devbuddy/bookmarks.json.backup ~/.devbuddy/bookmarks.json
 
 ---
 
-**Next**: [Import/Export](Import-Export) | [Logs & Debugging](Logs-Debugging)
+**Next**: [Import/Export](configuration/Import-Export) | [Logs & Debugging](reference/Logs-Debugging)

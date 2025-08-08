@@ -133,4 +133,4 @@ DevBuddy's bookmark system allows you to organize and quickly access your develo
 
 ---
 
-**Next**: [Local Redirects](Redirects) | [Repository Management](Repositories)
+**Next**: [Local Redirects](features/Redirects) | [Repository Management](features/Repositories)
