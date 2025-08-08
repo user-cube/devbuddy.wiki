@@ -1,515 +1,376 @@
 # 11. Project Structure
 
-DevBuddy follows a well-organized project structure that separates concerns and promotes maintainability. This document provides a detailed technical overview of the project architecture and component breakdown.
+This document provides a detailed technical overview of DevBuddy's architecture, design patterns, and system organization.
 
-> **Note**: For a comprehensive overview of file organization, see [10. Project Organization](Project-Organization.md).
+> **Note**: For file organization and directory structure, see [10. Project Organization](Project-Organization.md).
 
-## Root Directory Structure
+## 🏗️ Technical Architecture
 
-```
-devbuddy/
-├── src/                           # Source code
-├── scripts/                       # Build and utility scripts
-├── assets/                        # App assets and icons
-├── dist-renderer/                 # Built React app (generated)
-├── venv/                          # Python virtual environment (generated)
-├── package.json                   # Project configuration
-├── package-lock.json              # Dependency lock file
-├── vite.config.js                 # Vite configuration
-├── tailwind.config.js             # Tailwind CSS configuration
-├── postcss.config.cjs             # PostCSS configuration
-├── eslint.config.js               # ESLint configuration
-├── commitlint.config.js           # Commit message linting
-├── CHANGELOG.md                   # Version history
-└── README.md                      # Project overview
-```
+### Electron Architecture
 
-## Source Code Structure (`src/`)
-
-### Main Process Files
+DevBuddy follows the standard Electron architecture with clear separation between main and renderer processes:
 
 ```
-src/
-├── main.js                        # Main Electron process
-├── preload.js                     # Preload script for secure IPC
-├── background.js                  # Background tasks and services
-├── index.html                     # HTML template
-└── assets/                        # App assets
+┌─────────────────────────────────────────────────────────┐
+│                    Main Process                         │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │   main.js       │  │  background.js  │              │
+│  │                 │  │                 │              │
+│  │ • Window mgmt   │  │ • Background    │              │
+│  │ • App lifecycle │  │   services      │              │
+│  │ • IPC setup     │  │ • Data refresh  │              │
+│  │ • Menu config   │  │ • Cache mgmt    │              │
+│  └─────────────────┘  └─────────────────┘              │
+└─────────────────────────────────────────────────────────┘
+                              │
+                    ┌─────────┴─────────┐
+                    │    preload.js     │
+                    │                   │
+                    │ • Security bridge │
+                    │ • API exposure    │
+                    │ • Context isolation│
+                    └───────────────────┘
+                              │
+┌─────────────────────────────────────────────────────────┐
+│                  Renderer Process                       │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │   React App     │  │   Services      │              │
+│  │                 │  │                 │              │
+│  │ • Components    │  │ • API clients   │              │
+│  │ • State mgmt    │  │ • Cache layer   │              │
+│  │ • Routing       │  │ • Config mgmt   │              │
+│  │ • UI rendering  │  │ • Background    │              │
+│  └─────────────────┘  └─────────────────┘              │
+└─────────────────────────────────────────────────────────┘
 ```
 
-#### `main.js`
-- **Purpose**: Main Electron process entry point
-- **Responsibilities**:
-  - Create and manage application windows
-  - Handle application lifecycle events
-  - Set up IPC communication with renderer process
-  - Configure application menu and shortcuts
-  - Handle background refresh functionality
+### React Application Architecture
 
-#### `preload.js`
-- **Purpose**: Secure bridge between main and renderer processes
-- **Responsibilities**:
-  - Expose safe APIs to renderer process
-  - Handle IPC communication security
-  - Provide context isolation
-  - Define electronAPI interface
-
-#### `background.js`
-- **Purpose**: Background service management
-- **Responsibilities**:
-  - Manage background refresh intervals
-  - Handle service lifecycle
-  - Coordinate data updates
-  - Manage cache invalidation
-
-### Renderer Process (`src/renderer/`)
+The React application follows a modular, feature-based architecture:
 
 ```
-src/renderer/
-├── main.jsx                       # React entry point
-├── App.jsx                        # Main App component
-├── index.css                      # Tailwind CSS imports
-├── contexts/                      # React contexts
-├── components/                    # React components (organized by feature)
-└── services/                      # API services with caching
+┌─────────────────────────────────────────────────────────┐
+│                    React App                            │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │   Contexts      │  │   Components    │              │
+│  │                 │  │                 │              │
+│  │ • ThemeContext  │  │ • Feature-based │              │
+│  │ • Navigation    │  │   organization  │              │
+│  │   Context       │  │ • Modular       │              │
+│  │                 │  │   components    │              │
+│  └─────────────────┘  └─────────────────┘              │
+│                              │                          │
+│  ┌─────────────────────────────────────────────────────┐│
+│  │              Feature Components                     ││
+│  │  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐   ││
+│  │  │  Home   │ │  Jira   │ │ GitHub  │ │ GitLab  │   ││
+│  │  └─────────┘ └─────────┘ └─────────┘ └─────────┘   ││
+│  │  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐   ││
+│  │  │Redirects│ │Repos    │ │Config   │ │Layout   │   ││
+│  │  └─────────┘ └─────────┘ └─────────┘ └─────────┘   ││
+│  └─────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────┘
 ```
 
-#### `main.jsx`
-- **Purpose**: React application entry point
-- **Responsibilities**:
-  - Initialize React application
-  - Set up providers and contexts
-  - Configure routing
-  - Handle theme initialization
+## 🔄 Data Flow Architecture
 
-#### `App.jsx`
-- **Purpose**: Main application component
-- **Responsibilities**:
-  - Application routing and navigation
-  - Theme management
-  - Layout structure
-  - Context providers
-
-#### `index.css`
-- **Purpose**: Global styles and Tailwind CSS imports
-- **Contents**:
-  - Tailwind CSS directives
-  - Custom CSS variables
-  - Global styles
-  - Theme definitions
-
-### Contexts (`src/renderer/contexts/`)
+### State Management Flow
 
 ```
-src/renderer/contexts/
-├── ThemeContext.jsx               # Theme management
-└── NavigationContext.jsx          # Navigation state management
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Services  │───▶│  Contexts   │───▶│ Components  │
+│             │    │             │    │             │
+│ • API calls │    │ • Global    │    │ • UI render │
+│ • Cache     │    │   state     │    │ • User      │
+│ • Config    │    │ • Theme     │    │   actions   │
+└─────────────┘    └─────────────┘    └─────────────┘
+       ▲                   │                   │
+       │                   ▼                   ▼
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│ Background  │    │   IPC       │    │   Events    │
+│ Services    │    │   Bridge    │    │   & Actions │
+└─────────────┘    └─────────────┘    └─────────────┘
 ```
 
-#### `ThemeContext.jsx`
-- **Purpose**: Global theme state management
-- **Features**:
-  - Dark/light theme switching
-  - Theme persistence
-  - CSS variable management
-  - Theme-aware component updates
+### Component Data Flow
 
-#### `NavigationContext.jsx`
-- **Purpose**: Navigation state and routing
-- **Features**:
-  - Current route tracking
-  - Navigation history
-  - Route protection
-  - Dynamic navigation updates
-
-### Components (`src/renderer/components/`)
-
-Components are organized by feature, with each feature having its own directory containing the main component and related sub-components.
+Each feature follows a consistent data flow pattern:
 
 ```
-src/renderer/components/
-├── home/                          # Home page components (refactored)
-├── layout/                        # Layout components
-├── configuration/                 # Configuration pages
-├── jira/                          # Jira page components (refactored)
-├── github/                        # GitHub page components (refactored)
-├── gitlab/                        # GitLab page components (refactored)
-├── redirects/                     # Redirects components (refactored)
-├── repositories/                  # Repository management (refactored)
-├── bookmarks/                     # Bookmarks components
-└── common/                        # Shared components
+┌─────────────────┐
+│  Main Component │
+│  (Orchestrator) │
+└─────────┬───────┘
+          │
+    ┌─────▼─────┐
+    │   State   │
+    │ Management│
+    └─────┬─────┘
+          │
+    ┌─────▼─────┐
+    │   API     │
+    │  Calls    │
+    └─────┬─────┘
+          │
+    ┌─────▼─────┐
+    │ Sub-      │
+    │ Components│
+    └───────────┘
 ```
 
-#### Home Components (`home/`)
+## 🎯 Design Patterns
 
-```
-home/
-├── Home.jsx                       # Main orchestrator component (375 lines)
-├── HomeHeader.jsx                 # Header with time and refresh controls
-├── HomeStats.jsx                  # Statistics cards
-├── HomeIntegrationStatus.jsx      # Integration status overview
-├── HomeBookmarks.jsx              # Bookmarks section
-├── HomeRecentActivity.jsx         # Recent activity feed
-├── HomeQuickActions.jsx           # Quick action buttons
-├── HomeLoading.jsx                # Loading state
-├── HomeError.jsx                  # Error state
-├── HomeUtils.jsx                  # Utility functions
-├── index.js                       # Centralized exports
-└── README.md                      # Component documentation
-```
+### 1. **Orchestrator Pattern**
+Each feature has a main orchestrator component that:
+- Manages state and data flow
+- Coordinates API calls
+- Renders appropriate sub-components based on state
+- Handles user interactions and callbacks
 
-#### Layout Components (`layout/`)
+```jsx
+// Example: GitLab.jsx (Orchestrator)
+const GitLab = () => {
+  const [data, setData] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-```
-layout/
-├── Sidebar.jsx                    # Dynamic navigation with integration status
-├── ThemeToggle.jsx                # Theme switching component
-├── Toast.jsx                      # Toast notification system
-└── ProtectedRoute.jsx             # Route protection for disabled integrations
-```
+  // State management and API coordination
+  useEffect(() => {
+    loadData()
+  }, [])
 
-#### Configuration Components (`configuration/`)
-
-```
-configuration/
-├── Configuration.jsx              # Main configuration with import/export
-├── ConfigurationActions.jsx       # Configuration action buttons
-├── ConfigurationUtils.js          # Configuration utilities
-├── GitHubConfig.jsx               # GitHub integration configuration
-├── GitLabConfig.jsx               # GitLab integration configuration
-├── JiraConfig.jsx                 # Jira integration configuration
-├── JiraStatusConfig.jsx           # Jira status filtering configuration
-├── RepositoriesConfig.jsx         # Repository management configuration
-├── AppSettings.jsx                # Application settings
-└── ImportExportInfo.jsx           # Import/export information display
+  // Render appropriate component based on state
+  if (loading) return <GitLabLoading />
+  if (error) return <GitLabError error={error} />
+  if (!data) return <GitLabEmpty />
+  
+  return (
+    <>
+      <GitLabHeader />
+      <GitLabStats data={data} />
+      <GitLabFilters />
+      <GitLabMRList data={data} />
+    </>
+  )
+}
 ```
 
-#### Jira Components (`jira/`)
+### 2. **Component Composition Pattern**
+Components are composed of smaller, focused sub-components:
 
-```
-jira/
-├── Jira.jsx                       # Main orchestrator component (149 lines)
-├── JiraHeader.jsx                 # Header with title and description
-├── JiraStats.jsx                  # Statistics cards
-├── JiraFilters.jsx                # Search and filter controls
-├── JiraIssueCard.jsx              # Individual issue card
-├── JiraLoading.jsx                # Loading state
-├── JiraError.jsx                  # Error state
-├── JiraEmpty.jsx                  # Empty state
-├── JiraUtils.jsx                  # Utility functions
-├── index.js                       # Centralized exports
-└── README.md                      # Component documentation
-```
-
-#### GitHub Components (`github/`)
-
-```
-github/
-├── GitHub.jsx                     # Main orchestrator component (145 lines)
-├── GitHubHeader.jsx               # Header with title and description
-├── GitHubStats.jsx                # Statistics cards
-├── GitHubFilters.jsx              # Search and filter controls
-├── GitHubPRCard.jsx               # Individual PR card
-├── GitHubLoading.jsx              # Loading state
-├── GitHubError.jsx                # Error state
-├── GitHubEmpty.jsx                # Empty state
-├── GitHubUtils.js                 # Utility functions
-├── index.js                       # Centralized exports
-└── README.md                      # Component documentation
+```jsx
+// Main component composes sub-components
+<GitLab>
+  <GitLabHeader />
+  <GitLabStats />
+  <GitLabFilters />
+  <GitLabMRList>
+    <GitLabMRCard />
+    <GitLabMRCard />
+    <GitLabMRCard />
+  </GitLabMRList>
+</GitLab>
 ```
 
-#### GitLab Components (`gitlab/`)
+### 3. **Service Layer Pattern**
+Business logic is separated into service modules:
 
-```
-gitlab/
-├── GitLab.jsx                     # Main orchestrator component (145 lines)
-├── GitLabHeader.jsx               # Header with title and description
-├── GitLabStats.jsx                # Statistics cards
-├── GitLabFilters.jsx              # Search and filter controls
-├── GitLabMRCard.jsx               # Individual MR card
-├── GitLabLoading.jsx              # Loading state
-├── GitLabError.jsx                # Error state
-├── GitLabEmpty.jsx                # Empty state
-├── GitLabUtils.js                 # Utility functions
-├── index.js                       # Centralized exports
-└── README.md                      # Component documentation
-```
-
-#### Redirects Components (`redirects/`)
-
-```
-redirects/
-├── Redirects.jsx                  # Main orchestrator component (435 lines)
-├── RedirectsHeader.jsx            # Header with title and description
-├── RedirectsMessage.jsx           # Success/error message display
-├── RedirectsServerStatus.jsx      # Server status and controls
-├── RedirectsDomainCard.jsx        # Domain card with redirects
-├── RedirectsPathRow.jsx           # Individual redirect path row
-├── RedirectsEmpty.jsx             # Empty state
-├── RedirectsLoading.jsx           # Loading state
-├── RedirectsUtils.jsx             # Utility functions
-├── index.js                       # Centralized exports
-└── README.md                      # Component documentation
+```javascript
+// services/gitlab.js
+export const gitlabService = {
+  async getMergeRequests() {
+    // API logic
+  },
+  
+  async refreshCache() {
+    // Cache management
+  },
+  
+  formatData(data) {
+    // Data transformation
+  }
+}
 ```
 
-#### Repositories Components (`repositories/`)
+### 4. **Context Pattern**
+Global state is managed through React Context:
 
-```
-repositories/
-├── Repositories.jsx               # Main orchestrator component (354 lines)
-├── RepositoriesHeader.jsx         # Header with title and controls
-├── RepositoriesDirectories.jsx    # List of configured directories
-├── RepositoriesSearch.jsx         # Search bar with keyboard shortcuts
-├── RepositoriesFolders.jsx        # Grid of repository folders
-├── RepositoriesDetails.jsx        # Detailed repository information
-├── RepositoriesLoading.jsx        # Loading state
-├── RepositoriesError.jsx          # Error state
-├── RepositoriesDisabled.jsx       # Disabled state
-├── GitGraph.jsx                   # Git commit history visualization
-├── RepositoriesUtils.jsx          # Utility functions
-├── index.js                       # Centralized exports
-└── README.md                      # Component documentation
-```
+```jsx
+// contexts/ThemeContext.jsx
+const ThemeContext = createContext()
 
-#### Bookmarks Components (`bookmarks/`)
-
-```
-bookmarks/
-├── Bookmarks.jsx                  # Main bookmarks component
-├── BookmarkCard.jsx               # Individual bookmark card
-├── BookmarkModal.jsx              # Add/edit bookmark modal
-├── BookmarkSearch.jsx             # Bookmark search functionality
-├── BookmarkUtils.js               # Bookmark utilities
-├── CategoryCard.jsx               # Category display component
-└── CategoryModal.jsx              # Category management modal
+export const ThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState('dark')
+  
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  )
+}
 ```
 
-#### Common Components (`common/`)
+## 🔧 System Architecture
+
+### Service Architecture
 
 ```
-common/
-└── IconSelector.jsx               # Icon selection component
+┌─────────────────────────────────────────────────────────┐
+│                    Service Layer                        │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐       │
+│  │   config.js │ │   cache.js  │ │   jira.js   │       │
+│  │             │ │             │ │             │       │
+│  │ • Config    │ │ • Cache     │ │ • Jira API  │       │
+│  │   mgmt      │ │   system    │ │   client    │       │
+│  │ • YAML      │ │ • TTL       │ │ • Status    │       │
+│  │   parsing   │ │   handling  │ │   filtering │       │
+│  └─────────────┘ └─────────────┘ └─────────────┘       │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐       │
+│  │  github.js  │ │  gitlab.js  │ │repositories │       │
+│  │             │ │             │ │    .js      │       │
+│  │ • GitHub    │ │ • GitLab    │ │ • Local     │       │
+│  │   API       │ │   API       │ │   repo      │       │
+│  │ • PR mgmt   │ │ • MR mgmt   │ │   scanning  │       │
+│  └─────────────┘ └─────────────┘ └─────────────┘       │
+└─────────────────────────────────────────────────────────┘
 ```
 
-### Services (`src/renderer/services/`)
+### Background Service Architecture
 
 ```
-src/renderer/services/
-├── config.js                      # Configuration management
-├── cache.js                       # Cache service with TTL
-├── jira.js                        # Jira service with status filtering
-├── github.js                      # GitHub service
-├── gitlab.js                      # GitLab service
-├── repositories.js                # Local repository management
-└── redirector.js                  # Local redirect service
+┌─────────────────────────────────────────────────────────┐
+│                Background Services                      │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │  Data Refresh   │  │  Cache Manager  │              │
+│  │                 │  │                 │              │
+│  │ • Interval-based│  │ • TTL tracking  │              │
+│  │   updates       │  │ • Invalidation  │              │
+│  │ • Smart timing  │  │ • Statistics    │              │
+│  │ • Error handling│  │ • Background    │              │
+│  └─────────────────┘  └─────────────────┘              │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │  Redirector     │  │  Config Sync    │              │
+│  │   Server        │  │                 │              │
+│  │                 │  │ • File watching │              │
+│  │ • HTTP server   │  │ • Hot reload    │              │
+│  │ • Domain mgmt   │  │ • Validation    │              │
+│  │ • Path routing  │  │ • Backup        │              │
+│  └─────────────────┘  └─────────────────┘              │
+└─────────────────────────────────────────────────────────┘
 ```
 
-#### `config.js`
-- **Purpose**: Configuration management and persistence
-- **Features**:
-  - YAML configuration file handling
-  - Configuration validation
-  - Default configuration management
-  - Configuration import/export
+## 🔄 Communication Patterns
 
-#### `cache.js`
-- **Purpose**: Intelligent caching system
-- **Features**:
-  - TTL-based cache management
-  - Cache invalidation strategies
-  - Background cache warming
-  - Cache statistics and monitoring
-
-#### `jira.js`
-- **Purpose**: Jira API integration
-- **Features**:
-  - Issue fetching and filtering
-  - Status-based filtering
-  - User information retrieval
-  - Issue details and comments
-
-#### `github.js`
-- **Purpose**: GitHub API integration
-- **Features**:
-  - Pull request management
-  - Repository information
-  - User and organization data
-  - Review and comment handling
-
-#### `gitlab.js`
-- **Purpose**: GitLab API integration
-- **Features**:
-  - Merge request management
-  - Project information
-  - User data retrieval
-  - MR details and comments
-
-#### `repositories.js`
-- **Purpose**: Local repository management
-- **Features**:
-  - Directory scanning
-  - Git repository detection
-  - Repository information extraction
-  - Editor integration
-
-#### `redirector.js`
-- **Purpose**: Local redirect service
-- **Features**:
-  - HTTP redirect server
-  - Domain and path management
-  - Server status monitoring
-  - Configuration validation
-
-### Assets (`src/assets/`)
+### IPC Communication
 
 ```
-src/assets/
-├── devbuddy_1024x1024_for_icns.png # Source icon for generation
-├── devbuddy.icns                    # macOS app icon
-├── devbuddy.ico                     # Windows app icon
-├── icon.png                         # Generic app icon
-├── icon.svg                         # Vector app icon
-├── icon@1x.png                      # 1x resolution icon
-├── icon@2x.png                      # 2x resolution icon
-├── icon@3x.png                      # 3x resolution icon
-├── icon@4x.png                      # 4x resolution icon
-├── devbuddy.iconset/                # macOS icon set
-├── linux/                           # Linux icons
-├── macos/                           # macOS icons
-└── windows/                         # Windows icons
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Main      │◄──►│  Preload    │◄──►│  Renderer   │
+│  Process    │    │   Script    │    │  Process    │
+│             │    │             │    │             │
+│ • Window    │    │ • Security  │    │ • UI        │
+│   mgmt      │    │   bridge    │    │   rendering │
+│ • App       │    │ • API       │    │ • User      │
+│   lifecycle │    │   exposure  │    │   input     │
+│ • System    │    │ • Context   │    │ • State     │
+│   services  │    │   isolation │    │   mgmt      │
+└─────────────┘    └─────────────┘    └─────────────┘
 ```
 
-## Scripts (`scripts/`)
+### Event-Driven Architecture
+
+The application uses an event-driven approach for:
+- **Configuration changes** - Real-time updates across components
+- **Cache invalidation** - Automatic data refresh
+- **Theme switching** - Immediate UI updates
+- **Navigation** - Dynamic route updates
+
+## 🎯 Performance Architecture
+
+### Caching Strategy
 
 ```
-scripts/
-├── generate-icons-python.py        # Icon generation for all platforms
-└── requirements.txt                # Python dependencies for icon generation
+┌─────────────────┐
+│   User Action   │
+└─────────┬───────┘
+          │
+    ┌─────▼─────┐
+    │   Cache   │
+    │   Check   │
+    └─────┬─────┘
+          │
+    ┌─────▼─────┐    ┌─────────────┐
+    │ Cache Hit │    │ Cache Miss  │
+    └─────┬─────┘    └─────┬───────┘
+          │                │
+    ┌─────▼─────┐    ┌─────▼─────┐
+    │ Return    │    │ API Call  │
+    │ Cached    │    │ & Cache   │
+    │ Data      │    │ Update    │
+    └───────────┘    └───────────┘
 ```
 
-### `generate-icons-python.py`
-- **Purpose**: Generate app icons for all platforms
-- **Features**:
-  - macOS `.icns` file generation
-  - Windows `.ico` file generation
-  - Linux PNG icon generation
-  - Multiple resolution support
-  - Cross-platform compatibility
+### Code Splitting
 
-## Configuration Files
+The application uses dynamic imports for:
+- **Feature-based splitting** - Each major feature loads independently
+- **Lazy loading** - Components load only when needed
+- **Background loading** - Non-critical features load in background
 
-### `package.json`
-- **Purpose**: Project configuration and dependencies
-- **Contents**:
-  - Project metadata
-  - Dependencies and devDependencies
-  - Scripts and build commands
-  - Electron configuration
-  - Build targets
+## 🔒 Security Architecture
 
-### `vite.config.js`
-- **Purpose**: Vite build tool configuration
-- **Features**:
-  - React plugin configuration
-  - Build optimization
-  - Development server settings
-  - Asset handling
+### Context Isolation
 
-### `tailwind.config.js`
-- **Purpose**: Tailwind CSS configuration
-- **Features**:
-  - Custom color schemes
-  - Dark mode configuration
-  - Custom utilities
-  - Responsive breakpoints
+```
+┌─────────────────────────────────────────────────────────┐
+│                    Main Process                         │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │   Node.js API   │  │   System API    │              │
+│  │   (Full Access) │  │   (Full Access) │              │
+│  └─────────────────┘  └─────────────────┘              │
+└─────────────────────────────────────────────────────────┘
+                              │
+                    ┌─────────┴─────────┐
+                    │    preload.js     │
+                    │                   │
+                    │ • Limited API     │
+                    │ • Security        │
+                    │ • Validation      │
+                    └───────────────────┘
+                              │
+┌─────────────────────────────────────────────────────────┐
+│                  Renderer Process                       │
+│  ┌─────────────────┐  ┌─────────────────┐              │
+│  │   React App     │  │   DOM API       │              │
+│  │   (Sandboxed)   │  │   (Sandboxed)   │              │
+│  └─────────────────┘  └─────────────────┘              │
+└─────────────────────────────────────────────────────────┘
+```
 
-### `eslint.config.js`
-- **Purpose**: Code linting configuration
-- **Features**:
-  - React-specific rules
-  - JavaScript/JSX linting
-  - Code style enforcement
-  - Error prevention
+### API Security
 
-### `commitlint.config.js`
-- **Purpose**: Commit message linting
-- **Features**:
-  - Conventional commit format
-  - Commit type validation
-  - Message length limits
-  - Automated enforcement
+- **Input validation** - All user inputs are validated
+- **Output sanitization** - Data is sanitized before rendering
+- **CORS handling** - Proper cross-origin request handling
+- **Error boundaries** - Graceful error handling without data leakage
 
-## Build Output
+## 📊 Architecture Metrics
 
-### `dist-renderer/`
-- **Purpose**: Built React application
-- **Contents**:
-  - Optimized JavaScript bundles
-  - CSS files
-  - Static assets
-  - HTML template
+### Component Complexity
 
-### `venv/`
-- **Purpose**: Python virtual environment
-- **Contents**:
-  - Python dependencies for icon generation
-  - Isolated Python environment
-  - Script execution environment
+| Metric | Before Refactoring | After Refactoring | Improvement |
+|--------|-------------------|-------------------|-------------|
+| **Lines per Component** | 565-1070 | 145-435 | **48-75%** |
+| **Cyclomatic Complexity** | High | Low | **Significant** |
+| **Coupling** | Tight | Loose | **High** |
+| **Cohesion** | Low | High | **High** |
+| **Testability** | Difficult | Easy | **High** |
 
-## Key Design Principles
+### Performance Metrics
 
-### 1. **Separation of Concerns**
-- Clear separation between main and renderer processes
-- Feature-based component organization
-- Service layer for API interactions
+- **Initial Load Time**: Optimized through code splitting
+- **Memory Usage**: Reduced through component isolation
+- **Bundle Size**: Minimized through tree shaking
+- **Cache Hit Rate**: Improved through intelligent caching
 
-### 2. **Modularity**
-- Each feature has its own directory
-- Reusable components and utilities
-- Centralized exports for clean imports
-
-### 3. **Scalability**
-- Consistent patterns across components
-- Extensible service architecture
-- Clear configuration management
-
-### 4. **Maintainability**
-- Well-documented structure
-- Consistent naming conventions
-- Clear file organization
-
-### 5. **Performance**
-- Optimized build configuration
-- Efficient caching strategies
-- Background processing capabilities
-
-## Development Workflow
-
-### Adding New Features
-
-1. **Create feature directory** in `src/renderer/components/`
-2. **Add main component** with orchestrator pattern
-3. **Create sub-components** following established patterns
-4. **Add utility functions** in separate utils file
-5. **Create service** in `src/renderer/services/` if needed
-6. **Add to index.js** for centralized exports
-7. **Update documentation** with README.md
-
-### Component Guidelines
-
-1. **Follow naming conventions** (PascalCase for components)
-2. **Use consistent file structure** (main component + sub-components + utils)
-3. **Implement error boundaries** for robust error handling
-4. **Add loading and error states** for better UX
-5. **Use utility functions** for data manipulation
-6. **Document component purpose** in README files
-
-### Service Guidelines
-
-1. **Single responsibility** for each service
-2. **Consistent API patterns** across services
-3. **Error handling** and retry mechanisms
-4. **Caching strategies** for performance
-5. **Configuration validation** for reliability
-
-This structure provides a solid foundation for continued development and maintenance of the DevBuddy application.
+This technical architecture provides a solid foundation for scalability, maintainability, and performance while ensuring security and user experience quality.

@@ -20,8 +20,8 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **[09. GitLab Integration](GitLab-Integration.md)** - Merge request tracking and management
 
 ### 3. Development & Architecture
-- **[10. Project Organization](Project-Organization.md)** - Detailed project structure and file organization
-- **[11. Project Structure](Project-Structure.md)** - Technical architecture and component breakdown
+- **[10. Project Organization](Project-Organization.md)** - File organization and directory structure
+- **[11. Project Structure](Project-Structure.md)** - Technical architecture and design patterns
 - **[12. Component Architecture](Component-Architecture.md)** - Modular component design and patterns
 - **[13. Development Guide](Development-Guide.md)** - Contributing to DevBuddy development
 - **[14. Building for Distribution](Building.md)** - Creating distributable packages
