@@ -36,18 +36,6 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **[19. Logs & Debugging](Logs-Debugging.md)** - Understanding application logs and debugging
 - **[20. Performance Optimization](Performance-Optimization.md)** - Tips for optimal performance
 
-## 🏗️ Architecture Overview
-
-DevBuddy follows a modular component architecture with all major components refactored for maintainability:
-
-| Component | Before | After | Reduction |
-|-----------|--------|-------|-----------|
-| GitLab | 565 lines | 145 lines | **74%** |
-| Home | 982 lines | 375 lines | **62%** |
-| Jira | 604 lines | 149 lines | **75%** |
-| Redirects | 843 lines | 435 lines | **48%** |
-| Repositories | 1070 lines | 354 lines | **67%** |
-
 ## ✨ Key Features
 
 - **🔗 Local Redirects**: Custom domain redirects (e.g., `localhost/jira` → `jira.atlassian.net`)

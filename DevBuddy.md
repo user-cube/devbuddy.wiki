@@ -6,7 +6,7 @@ A modern desktop application to streamline your development workflow. Built with
 
 ```bash
 # Clone and install
-git clone <repository-url>
+git clone https://github.com/user-cube/devbuddy
 cd devbuddy
 npm install
 

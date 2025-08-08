@@ -6,7 +6,7 @@ This page provides a comprehensive overview of the DevBuddy project structure, s
 
 ```
 devbuddy/
-├── src/                           # Source code
+├── src/                                          # Source code
 │   ├── main.js                                   # Main Electron process with background refresh
 │   ├── preload.js                                # Preload script for secure IPC
 │   ├── background.js                             # Background tasks and services

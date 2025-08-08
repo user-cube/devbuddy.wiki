@@ -97,8 +97,8 @@ This page provides a complete, ordered index of all DevBuddy documentation organ
 ## 🔗 Related Resources
 
 - **[Main Project README](../README.md)** - Project overview and quick start
-- **[GitHub Repository](https://github.com/yourusername/devbuddy)** - Source code and issues
-- **[Releases](https://github.com/yourusername/devbuddy/releases)** - Download latest version
+- **[GitHub Repository](https://github.com/user-cube/devbuddy)** - Source code and issues
+- **[Releases](https://github.com/user-cube/devbuddy/releases)** - Download latest version
 
 ---
 
