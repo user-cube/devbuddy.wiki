@@ -2,8 +2,8 @@
 
 ## 🚀 Getting Started
 - [Home](Home)
-- [Installation Guide](getting-started/Installation.md)
-- [First Run Setup](getting-started/First-Run-Setup.md)
+- [Installation Guide](01-installation)
+- [First Run Setup](02-first-run-setup)
 
 ## 📚 Features
 - [Bookmarks Management](features/Bookmarks)
