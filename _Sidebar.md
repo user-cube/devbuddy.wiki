@@ -30,7 +30,6 @@
 - [Performance Optimization](18-performance-optimization)
 
 ## 🔗 External Links
-- [Main Project README](../README.md)
 - [GitHub Repository](https://github.com/user-cube/devbuddy)
 - [Releases](https://github.com/user-cube/devbuddy/releases)
 
