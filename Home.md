@@ -7,32 +7,32 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 **[📋 Complete Documentation Index](Documentation-Index.md)** - Full organized index of all documentation
 
 ### 1. Getting Started
-- **[01. Installation Guide](getting-started/Installation.md)** - Complete installation and setup instructions
-- **[02. First Run Setup](getting-started/First-Run-Setup.md)** - Initial configuration and setup process
+- **[01. Installation Guide](01-installation)** - Complete installation and setup instructions
+- **[02. First Run Setup](02-first-run-setup)** - Initial configuration and setup process
 
 ### 2. Features & Integrations
-- **[03. Bookmarks Management](features/Bookmarks.md)** - Quick access to development environments
-- **[04. Local Redirects](features/Redirects.md)** - Custom domain redirects setup and management
-- **[05. Repository Management](features/Repositories.md)** - Local Git repository scanning and management
-- **[06. Jira Integration](features/Jira.md)** - Jira issue management with custom status filtering
-- **[07. GitHub Integration](features/GitHub.md)** - Pull request monitoring and management
-- **[08. GitLab Integration](features/GitLab.md)** - Merge request tracking and management
+- **[03. Bookmarks Management](03-bookmarks)** - Quick access to development environments
+- **[04. Local Redirects](04-redirects)** - Custom domain redirects setup and management
+- **[05. Repository Management](05-repositories)** - Local Git repository scanning and management
+- **[06. Jira Integration](06-jira)** - Jira issue management with custom status filtering
+- **[07. GitHub Integration](07-github)** - Pull request monitoring and management
+- **[08. GitLab Integration](08-gitlab)** - Merge request tracking and management
 
 ### 3. Development & Architecture
-- **[09. Project Organization](development/Project-Organization.md)** - File organization and directory structure
-- **[10. Project Structure](development/Project-Structure.md)** - Technical architecture and design patterns
-- **[11. Component Architecture](development/Component-Architecture.md)** - Modular component design and patterns
-- **[12. Development Guide](development/Development-Guide.md)** - Contributing to DevBuddy development
+- **[09. Project Organization](09-project-organization)** - File organization and directory structure
+- **[10. Project Structure](10-project-structure)** - Technical architecture and design patterns
+- **[11. Component Architecture](11-component-architecture)** - Modular component design and patterns
+- **[12. Development Guide](12-development-guide)** - Contributing to DevBuddy development
 
 ### 4. Configuration & Management
-- **[13. Configuration Guide](configuration/Configuration.md)** - Complete configuration options and settings
-- **[14. Import/Export](configuration/Import-Export.md)** - Backup and restore configurations
-- **[15. Troubleshooting](configuration/Troubleshooting.md)** - Common issues and solutions
+- **[13. Configuration Guide](13-configuration)** - Complete configuration options and settings
+- **[14. Import/Export](14-import-export)** - Backup and restore configurations
+- **[15. Troubleshooting](15-troubleshooting)** - Common issues and solutions
 
 ### 5. Reference & Advanced
-- **[16. API Reference](reference/API-Reference.md)** - Complete API documentation
-- **[17. Logs & Debugging](reference/Logs-Debugging.md)** - Understanding application logs and debugging
-- **[18. Performance Optimization](reference/Performance-Optimization.md)** - Tips for optimal performance
+- **[16. API Reference](16-api-reference)** - Complete API documentation
+- **[17. Logs & Debugging](17-logs-debugging)** - Understanding application logs and debugging
+- **[18. Performance Optimization](18-performance-optimization)** - Tips for optimal performance
 
 ## ✨ Key Features
 
