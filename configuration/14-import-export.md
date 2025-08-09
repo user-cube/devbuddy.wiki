@@ -11,6 +11,7 @@ DevBuddy's import/export functionality allows you to backup, restore, and share 
 - Backup bookmarks and categories
 - Save integration configurations
 - Preserve custom redirects
+- Backup tasks and task categories
 
 ### 📋 **Data Portability**
 - Share configurations with team
@@ -65,6 +66,7 @@ DevBuddy's import/export functionality allows you to backup, restore, and share 
     "repositories": { /* Repository configuration */ }
   },
   "bookmarks": { /* Bookmarks and categories */ },
+  "tasks": { /* Tasks and task categories */ },
   "cache": { /* Cache settings */ }
 }
 ```

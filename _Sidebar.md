@@ -12,6 +12,7 @@
 - [Jira Integration](06-jira)
 - [GitHub Integration](07-github)
 - [GitLab Integration](08-gitlab)
+- [Tasks Management](09-tasks)
 
 ## ⚙️ Configuration
 - [Configuration Guide](13-configuration)

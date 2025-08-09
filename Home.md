@@ -17,6 +17,7 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **[06. Jira Integration](06-jira)** - Jira issue management with custom status filtering
 - **[07. GitHub Integration](07-github)** - Pull request monitoring and management
 - **[08. GitLab Integration](08-gitlab)** - Merge request tracking and management
+- **[09. Tasks Management](09-tasks)** - TODO task management with categories and priorities
 
 ### 3. Development & Architecture
 - **[09. Project Organization](09-project-organization)** - File organization and directory structure
@@ -42,6 +43,7 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **🎯 Jira Integration**: View and manage tasks with custom status filtering
 - **🐙 GitHub Integration**: Monitor pull requests and reviews
 - **🦊 GitLab Integration**: Track merge requests
+- **📋 Tasks Management**: TODO task management with categories and priorities
 - **⚡ Smart Caching**: Intelligent cache management with background refresh
 - **🎨 Modern UI**: Beautiful, responsive design with dark/light themes
 
@@ -66,6 +68,7 @@ If you need assistance:
 
 ## 🔄 Recent Updates
 
+- **📋 Tasks Management**: New comprehensive TODO task management system with categories, priorities, and advanced filtering
 - **Component Refactoring**: All major components have been refactored for better maintainability
 - **Modular Architecture**: Consistent patterns across all components
 - **Enhanced Documentation**: Comprehensive guides and references
