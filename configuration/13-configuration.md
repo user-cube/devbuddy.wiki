@@ -144,6 +144,29 @@ gitlab:
       query: "reviewer_username=@me&state=opened"
 ```
 
+### Bitbucket Configuration
+
+```yaml
+bitbucket:
+  enabled: true
+  baseUrl: "https://api.bitbucket.org"
+  apiToken: "your-atlassian-api-token"
+  email: "your-email@company.com"
+  username: "your-bitbucket-username"
+  
+  # Workspace configuration
+  workspaces:
+    - "your-workspace-name"
+    - "team-workspace"
+  
+  # Display settings
+  showDrafts: true
+  showClosed: false
+  maxResults: 50
+```
+
+**Note**: Bitbucket uses Atlassian API tokens. You can create one at [Atlassian API Tokens](https://id.atlassian.com/manage-profile/security/api-tokens).
+
 ## 🏠 Local Services Configuration
 
 ### Redirector Service
