@@ -44,6 +44,7 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **🐙 GitHub Integration**: Monitor pull requests and reviews
 - **🦊 GitLab Integration**: Track merge requests
 - **📋 Tasks Management**: TODO task management with categories and priorities
+- **📝 Notes**: Lightweight notebooks and notes with tags and local media
 - **⚡ Smart Caching**: Intelligent cache management with background refresh
 - **🎨 Modern UI**: Beautiful, responsive design with dark/light themes
 

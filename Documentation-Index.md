@@ -20,6 +20,7 @@ This page provides a complete, ordered index of all DevBuddy documentation organ
 - **[07. GitHub Integration](07-github)** - Pull request monitoring and management
 - **[08. GitLab Integration](08-gitlab)** - Merge request tracking and management
 - **[09. Tasks Management](09-tasks)** - TODO task management with categories and priorities
+- **[10. Notes](features/10-notes.md)** - Lightweight notebooks and notes with tags
 
 ### 3. Development & Architecture (Technical)
 *For developers and contributors*
@@ -77,6 +78,7 @@ This page provides a complete, ordered index of all DevBuddy documentation organ
 - [x] 07. GitHub Integration
 - [x] 08. GitLab Integration
 - [x] 09. Tasks Management
+- [x] 10. Notes
 - [x] 09. Project Organization
 - [x] 10. Project Structure
 - [x] 11. Component Architecture
