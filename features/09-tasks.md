@@ -11,6 +11,7 @@ The Tasks feature provides:
 - **Advanced Filtering**: Filter by status, priority, category, and search terms
 - **Statistics Dashboard**: View task completion rates and overview metrics
 - **Due Date Management**: Set and track due dates with overdue notifications
+- **Desktop Notifications**: Optional reminders at due time and configurable pre-reminders (5m, 10m, 15m, 30m, 1h, 1d)
 
 ## Getting Started
 
@@ -67,7 +68,10 @@ The Tasks feature provides:
 - **Category**: Task grouping (General, Work, Personal, etc.)
 - **Priority**: Urgency level (Low, Medium, High, Urgent)
 - **Tags**: Custom labels for additional organization
-- **Due Date**: Optional deadline with overdue tracking
+- **Due Date**: Optional deadline with overdue tracking and reminders
+  - Supports date and time
+  - Pre-reminders: 5m, 10m, 15m, 30m, 1h, 1d (select multiple)
+  - Overdue: notifies at due time and can repeat at a configured interval (App Settings)
 
 ### Visual Indicators
 - **Priority Colors**: 
@@ -187,6 +191,7 @@ While in the Tasks section:
 - **Enter**: Create new task (when focus is on search bar)
 - **Escape**: Close modals
 - **Tab**: Navigate between form fields
+- **Cmd/Ctrl+K**: Open the Command Palette (fuzzy finder) to navigate and search quickly
 
 ## Tips and Best Practices
 
@@ -238,3 +243,5 @@ The Tasks feature integrates seamlessly with other DevBuddy features:
 - **Theme Support**: Adapts to light/dark themes
 - **Responsive Design**: Works on different screen sizes
 - **Performance**: Optimized for large task lists
+ - **Command Palette (Fuzzy Finder)**: Open with Cmd/Ctrl+K to quickly navigate or search tasks and actions
+ - **Pomodoro**: Combine work sessions with tasks for focused execution

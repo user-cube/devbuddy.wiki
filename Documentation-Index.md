@@ -19,8 +19,9 @@ This page provides a complete, ordered index of all DevBuddy documentation organ
 - **[06. Jira Integration](06-jira)** - Jira issue management with custom status filtering
 - **[07. GitHub Integration](07-github)** - Pull request monitoring and management
 - **[08. GitLab Integration](08-gitlab)** - Merge request tracking and management
-- **[09. Tasks Management](09-tasks)** - TODO task management with categories and priorities
+- **[09. Tasks Management](09-tasks)** - TODO task management with categories, priorities, and desktop notifications
 - **[10. Notes](features/10-notes.md)** - Lightweight notebooks and notes with tags
+- **[11. Pomodoro](features/11-pomodoro.md)** - Focus timer with presets and notifications
 
 ### 3. Development & Architecture (Technical)
 *For developers and contributors*
@@ -55,6 +56,7 @@ This page provides a complete, ordered index of all DevBuddy documentation organ
 1. [13. Configuration Guide](13-configuration)
 2. [14. Import/Export](14-import-export)
 3. [16. API Reference](16-api-reference)
+4. Use the Command Palette (Cmd/Ctrl+K) for fuzzy navigation and quick actions
 
 ### For Developers
 1. [09. Project Organization](09-project-organization)

@@ -44,6 +44,9 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **🐙 GitHub Integration**: Monitor pull requests and reviews
 - **🦊 GitLab Integration**: Track merge requests
 - **📋 Tasks Management**: TODO task management with categories and priorities
+- **⏰ Task Notifications**: Desktop reminders for due dates, pre-reminders, and recurring overdue notifications
+- **🍅 Pomodoro Timer**: Built-in Pomodoro with presets, auto-start, notifications, and menu bar indicator
+- **⌨️ Command Palette**: Fuzzy finder accessible with Cmd/Ctrl+K for quick navigation and actions
 - **📝 Notes**: Lightweight notebooks and notes with tags and local media
 - **⚡ Smart Caching**: Intelligent cache management with background refresh
 - **🎨 Modern UI**: Beautiful, responsive design with dark/light themes
