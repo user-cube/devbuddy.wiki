@@ -14,6 +14,7 @@
 - [GitLab Integration](08-gitlab)
 - [Tasks Management](09-tasks)
 - [Notes](10-notes)
+- [Pomodoro](11-pomodoro)
 
 ## ⚙️ Configuration
 - [Configuration Guide](13-configuration)
