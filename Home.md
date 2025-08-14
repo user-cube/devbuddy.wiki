@@ -18,6 +18,8 @@ Welcome to the comprehensive documentation for DevBuddy, a modern desktop applic
 - **[07. GitHub Integration](07-github)** - Pull request monitoring and management
 - **[08. GitLab Integration](08-gitlab)** - Merge request tracking and management
 - **[09. Tasks Management](09-tasks)** - TODO task management with categories and priorities
+- **[10. Notes](10-notes)** - Markdown notes
+- **[11. Pomodoro](11-pomodoro)** - Pomodoro counter
 
 ### 3. Development & Architecture
 - **[09. Project Organization](09-project-organization)** - File organization and directory structure
